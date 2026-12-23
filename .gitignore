@@ -1,0 +1,4 @@
+node_modules/
+alat/sumber/
+video/sumber/s-*.mp4
+__pycache__/

@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Grandstander;src:url(gr.woff2);font-weight:100 900}@font-face{font-family:Figtree;src:url(fi.woff2);font-weight:300 900}@font-face{font-family:"Shantell Sans";src:url(sh.woff2);font-weight:300 800}
+@font-face{font-family:Tinos;src:url(ti-400-normal.woff2);font-weight:400}@font-face{font-family:Tinos;src:url(ti-700-normal.woff2);font-weight:700}@font-face{font-family:Tinos;src:url(ti-400-italic.woff2);font-weight:400;font-style:italic}@font-face{font-family:Tinos;src:url(ti-700-italic.woff2);font-weight:700;font-style:italic}
+@font-face{font-family:Tinos;src:url(tg-400-italic.woff2);font-weight:400;font-style:italic;unicode-range:U+370-3FF}@font-face{font-family:Tinos;src:url(tg-700-italic.woff2);font-weight:700;font-style:italic;unicode-range:U+370-3FF}
+body{margin:0;background:#000}canvas{display:block;width:100%}</style><canvas id="kanvas" width="1920" height="1080"></canvas><script src="lukis.js"></script><script src="adegan.js"></script><script>
+window.siap=(async()=>{J=await(await fetch('jadwal.json')).json();for(const k of['langsung','cek0','cek1','cek2','cek3']){const i=new Image;i.src='l-'+k+'.png';await i.decode();IMG[k]=i}
+await Promise.all([['800 50px Grandstander','A'],['700 50px Figtree','A'],['600 50px "Shantell Sans"','A'],...['400','700'].flatMap(b=>[[b+' 50px Tinos','A'],['italic '+b+' 50px Tinos','Aσπ']])].map(x=>document.fonts.load(...x)))})();
+window.bingkai=t=>{gambar(t);return cv.toDataURL('image/jpeg',.93).slice(23)}</script>
