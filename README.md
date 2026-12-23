@@ -36,7 +36,7 @@ Tidak ada server. Berkas dibaca di peramban pengguna dan tidak dikirim ke mana p
 
 ## Bedanya dengan versi di Claude
 
-Pembacaan ulang oleh Claude, yang menangkap kekeliruan makna dan mencocokkan rumus dengan rumus baku, hanya jalan saat aplikasi dibuka sebagai artifact di Claude. Di GitHub Pages, tombol itu mati sendiri, dan yang dicek dari rumus hanya hitungan angkanya, misalnya 12000/(40×3) yang ditulis 120.
+Pembacaan ulang oleh Claude, yang menangkap kekeliruan makna dan mencocokkan rumus dengan rumus baku, hanya jalan saat aplikasi dibuka sebagai artifact di Claude. Di GitHub Pages, tombol itu mati sendiri, dan yang dicek dari rumus hanya hitungan angkanya, misalnya (80+75+90)/3 yang ditulis 85.
 
 ## Menyalakan web (GitHub Pages)
 
@@ -63,6 +63,10 @@ Menambah kata tidak baku cukup dengan menulis `salah:benar` di `aturan.js`.
 ## Batasnya
 
 Mesin ini memakai kamus dan kaidah, jadi tidak menangkap salah ketik yang kebetulan menjadi kata lain ("bias" untuk "bisa"). Istilah yang sangat khusus bisa ditandai keliru. Baca lagi hasilnya sebelum dikumpulkan.
+
+## Pembuat dan lisensi
+
+Dibuat oleh [claulat11-lab](https://github.com/claulat11-lab) bersama Claude. Kodenya berlisensi [MIT](LICENSE): boleh dipakai dan diubah, asalkan keterangan hak ciptanya tetap disertakan.
 
 ## Sumber data dan komponen
 

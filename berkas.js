@@ -1,3 +1,4 @@
+/* Coret, © 2026 claulat11-lab. Lisensi MIT. https://github.com/claulat11-lab/coret */
 /* Membaca dan menulis .docx / .pptx / teks tanpa menyusun ulang berkas.
    XML asli hanya ditambal di titik yang berubah; bagian lain tetap sama byte demi byte. */
 const Berkas = (() => {

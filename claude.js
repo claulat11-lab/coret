@@ -1,3 +1,4 @@
+/* Coret, © 2026 claulat11-lab. Lisensi MIT. https://github.com/claulat11-lab/coret */
 /* Pembacaan ulang oleh Claude: menilai temuan ragu, mencari kekeliruan makna, dan memeriksa rumus. */
 const BacaClaude = (() => {
   let sample = null;

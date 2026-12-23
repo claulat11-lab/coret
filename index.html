@@ -2,6 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <title>Coret pemeriksa ejaan</title>
 <meta name="claude:search" content="Aplikasi pemeriksa ejaan bahasa Indonesia untuk berkas Word, PDF, PowerPoint, dan teks. Pengguna mengunggah dokumen, melihat salah ketik, di/ke yang keliru dipisah, kata tidak baku, istilah asing yang perlu dimiringkan, dan catatan rumus, lalu mencentang perbaikan dan mengunduh berkas dengan struktur asli. Tampilannya ceria: maskot pensil merah bernama Si Coret, warna permen, konfeti huruf, permainan tebak ejaan, dan naskah latihan. Mirip Grammarly, typo checker, cek EYD.">
+<meta name="author" content="claulat11-lab (github.com/claulat11-lab)">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Grandstander:wght@600;700;800;900&family=Shantell+Sans:wght@500;600&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
@@ -52,13 +53,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system
 .lain{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:10px}#galat{background:var(--ink);color:var(--bg);border-radius:20px;padding:14px 18px;margin-top:14px;font-weight:600}
 #tempel textarea{width:100%;min-height:150px;border-radius:20px;border:3px solid var(--ketik);background:var(--kertas);padding:14px;margin:8px 0;font-size:16px}
 #main{background:var(--kuning)}#main .dalam{text-align:center}#main p{font-size:17px;margin-top:8px}.dadu{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,28px);margin:26px 0 18px}
-.jwb{border:0;border-radius:32px;background:var(--kertas);min-height:clamp(110px,17vw,180px);font:800 clamp(21px,5vw,50px)/1.05 var(--jd);padding:12px 8px;overflow-wrap:anywhere;transition:transform .18s,background .18s}.jwb:first-child{transform:rotate(-2deg)}.jwb:last-child{transform:rotate(2deg)}.jwb:hover{transform:scale(1.03)}.jwb:active{transform:scale(.95)}
+.jwb{border:0;border-radius:32px;background:var(--kertas);min-height:clamp(110px,17vw,180px);font:800 clamp(21px,5vw,50px)/1.05 var(--jd);padding:12px 8px;overflow-wrap:anywhere;transition:transform .18s,background .18s}.jwb.pjg{font-size:clamp(17px,4.4vw,44px)}.jwb:first-child{transform:rotate(-2deg)}.jwb:last-child{transform:rotate(2deg)}.jwb:hover{transform:scale(1.03)}.jwb:active{transform:scale(.95)}
 .jwb.ok{background:var(--asing);color:var(--bg)}.jwb.no{text-decoration:line-through 6px var(--ketik);opacity:.75}.jwb.ok.pl{animation:pop .35s}.jwb.no.pl{animation:gl .35s}@keyframes gl{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
 #hasil-main{font:800 22px/1.3 var(--jd);min-height:1.3em}
 #latihan{background:var(--langit)}#latihan .dalam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.400fr);gap:24px 56px;align-items:center}#sisa{font-size:18px;margin-top:12px;min-height:3em}
 .kt-lat{background:var(--kertas);padding:clamp(22px,4vw,46px);border-radius:8px;transform:rotate(1.500deg);font:clamp(20px,2.600vw,26px)/1.9 Tinos,"Times New Roman",serif}
 #latih button{border:0;background:none;padding:0 2px;font:inherit;border-radius:8px}#latih button:hover{background:var(--kuning)}#latih .beres{cursor:default;background:color-mix(in srgb,var(--c) 14%,transparent)}#latih .beres span{font:600 .95em "Shantell Sans",cursive;color:var(--c)}#latih .beres i{color:var(--c)}#latih del{opacity:.6;text-decoration-color:var(--c);text-decoration-thickness:2px}#latih .beres{animation:pop .3s}.goyang{animation:gl .3s}
-.kr-kaki{background:var(--ink);color:var(--bg);font-size:14px;padding:18px max(18px,5vw)}
+.kr-kaki{background:var(--ink);color:var(--bg);font-size:14.5px;padding:32px max(18px,5vw) 36px}.kr-kaki p{max-width:1120px;margin:0 auto 8px}.kr-kaki a,.kredit-k a{color:inherit;font-weight:600;text-underline-offset:3px;overflow-wrap:anywhere}.kr-kaki .kredit{font:800 clamp(21px,3vw,28px)/1.3 var(--jd);margin-bottom:12px}.kredit-k{max-width:1320px;margin:0 auto;padding:8px max(16px,3vw) 24px;font-size:14.5px;color:var(--redup)}
 @media(max-width:820px){#hero .g,#latihan .dalam{grid-template-columns:minmax(0,1fr)}.pentas{grid-template-columns:minmax(0,150px) minmax(0,1fr)}#ucapan{font-size:16.5px;margin-bottom:44px}#sisa{min-height:0}#hero .kanan{margin-top:0}}
 @media(max-width:430px){.mode label{padding:14px 12px 16px}.mode label b{font-size:17px}.mode input{right:10px;top:12px}}
 </style>
@@ -76,7 +77,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system
 <div id="tempel" hidden><label for="teks-tempel"><b>Teks yang mau diperiksa</b></label><textarea id="teks-tempel"></textarea><button class="t" id="periksa-tempel">Periksa teks</button></div></div></div></div></section>
 <section id="main" class="pita"><div class="dalam"><h2>Mana yang baku?</h2><p id="rekor"></p><div class="dadu"><button class="jwb" id="jwb1"></button><button class="jwb" id="jwb2"></button></div><p id="hasil-main" aria-live="polite">Pilih satu!</p></div></section>
 <section id="latihan" class="pita"><div class="dalam"><div><h2>Pinjam pensilku, coret sendiri</h2><p id="sisa" aria-live="polite"></p><button class="t" id="ulang-latih" hidden>Main lagi</button></div><div class="kt-lat" id="latih"></div></div></section>
-<footer class="kr-kaki">Acuan ejaan: EYD Edisi V. Daftar kata terbuka dari hunspell-id (LibreOffice), geovedi/indonesian-wordlist, dan wordfreq.</footer></main>
+<footer class="kr-kaki"><p class="kredit"><b>Coret</b> dibuat oleh <a href="https://github.com/claulat11-lab" target="_blank" rel="noopener">claulat11-lab di GitHub</a> bersama Claude.</p><p>© 2026 claulat11-lab. Kode sumbernya di <a href="https://github.com/claulat11-lab/coret" target="_blank" rel="noopener">github.com/claulat11-lab/coret</a>, berlisensi MIT.</p><p>Acuan ejaan: EYD Edisi V. Daftar kata terbuka dari hunspell-id (LibreOffice), geovedi/indonesian-wordlist, dan wordfreq.</p></footer></main>
 
 <style>
 #proses{background:var(--hijau);min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center}#proses>div{width:min(520px,100%)}#proses [data-pena]{width:150px;margin:0 auto 6px}
@@ -155,6 +156,7 @@ dialog{border-radius:34px;text-align:center;background:var(--kuning)}dialog [dat
 <div id="status-ai" hidden></div></div></header>
 <div id="alat"><div class="dalam"><div id="tab" role="tablist"><button role="tab" id="tab-daftar">Checklist</button><button role="tab" id="tab-naskah">Naskah</button></div><div id="saring" role="group" aria-label="Saring jenis temuan"></div></div></div>
 <div id="badan" data-tab="daftar"><article id="naskah" aria-label="Naskah dengan coretan"></article><aside id="panel" aria-label="Checklist temuan"></aside></div>
+<p class="kredit-k"><b>Coret</b> dibuat oleh <a href="https://github.com/claulat11-lab" target="_blank" rel="noopener">claulat11-lab di GitHub</a> bersama Claude.</p>
 <div id="pop" hidden role="dialog" aria-label="Rincian temuan"></div>
 <footer id="bawah"><div class="dalam"><p id="jumlah" aria-live="polite"></p><button class="t" id="unduh">Unduh hasil</button></div></footer>
 </section>

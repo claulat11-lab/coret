@@ -1,3 +1,4 @@
+/* Coret, © 2026 claulat11-lab. Lisensi MIT. https://github.com/claulat11-lab/coret */
 /* PDF: membaca teks beserta letaknya, lalu menempelkan stabilo dan catatan. Isi halaman tidak diubah. */
 const BerkasPdf = (() => {
   const CDN = 'https://cdnjs.cloudflare.com/ajax/libs/';

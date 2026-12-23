@@ -5,6 +5,6 @@ const O = { ketik: 1, ejaan: 1, baku: 1, asing: 1, baca: 1 }, periksa = f => r('
 let gagal = 0; const cek = (n, ok) => { console.log(ok ? 'ok   ' : 'GAGAL', n); if (!ok) gagal++; };
 cek('naskah bersih: tidak ada salah ketik palsu', !periksa('benar.txt').some(f => f.jenis !== 'asing'));
 const S = periksa('salah.txt'), ada = (a, b) => S.some(f => f.dari === a && f.ke === b);
-for (const [a, b] of [['penelitan', 'penelitian'], ['menunjukan', 'menunjukkan'], ['mempengaruhi', 'memengaruhi'], ['labolatorium', 'laboratorium'], ['non destruktif', 'nondestruktif'], ['di tempatkan', 'ditempatkan'], ['januari', 'Januari'], ['standard', 'standar']]) cek(`${a} > ${b}`, ada(a, b));
-cek('hitungan salah ketahuan', M.hitungSalah('12000/(40*3) = 120')?.benar === '100'); cek('hitungan benar dibiarkan', M.hitungSalah('100/20 = 5') === null);
+for (const [a, b] of [['penelitan', 'penelitian'], ['menunjukan', 'menunjukkan'], ['mempengaruhi', 'memengaruhi'], ['labolatorium', 'laboratorium'], ['non formal', 'nonformal'], ['di tempatkan', 'ditempatkan'], ['januari', 'Januari'], ['standard', 'standar']]) cek(`${a} > ${b}`, ada(a, b));
+cek('hitungan salah ketahuan', M.hitungSalah('(80+75+90)/3 = 85')?.benar === '81,667'); cek('hitungan benar dibiarkan', M.hitungSalah('100/20 = 5') === null);
 process.exit(gagal ? 1 : 0);

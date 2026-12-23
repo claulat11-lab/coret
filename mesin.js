@@ -1,3 +1,4 @@
+/* Coret, © 2026 claulat11-lab. Lisensi MIT. https://github.com/claulat11-lab/coret */
 /* Mesin pemeriksa ejaan bahasa Indonesia (berjalan penuh di peramban). */
 const Mesin = (() => {
   const A = typeof ATURAN !== 'undefined' ? ATURAN : require('./aturan.js');

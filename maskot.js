@@ -1,3 +1,4 @@
+/* Coret, © 2026 claulat11-lab. Lisensi MIT. https://github.com/claulat11-lab/coret */
 /* Si Coret: maskot pensil merah, konfeti huruf, bunyi, tebak ejaan, dan naskah latihan. */
 const Coret = (() => {
   const $ = i => document.getElementById(i), diam = matchMedia('(prefers-reduced-motion:reduce)');
@@ -49,7 +50,7 @@ const Coret = (() => {
   /* tebak ejaan */
   const SOAL = 'risiko:resiko;analisis:analisa;praktik:praktek;apotek:apotik;izin:ijin;silakan:silahkan;sekadar:sekedar;antre:antri;cokelat:coklat;nasihat:nasehat;napas:nafas;hafal:hapal;zaman:jaman;mengubah:merubah;di mana:dimana;kerja sama:kerjasama;terima kasih:terimakasih;sering kali:seringkali;objek:obyek;metode:metoda;karier:karir;jadwal:jadual;aktivitas:aktifitas;standardisasi:standarisasi;hierarki:hirarki;memengaruhi:mempengaruhi;lembap:lembab;sopir:supir;miliar:milyar;utang:hutang;detail:detil;ekstrem:ekstrim;respons:respon;teoretis:teoritis'.split(';').map(x => x.split(':'));
   let antre = [], kini = null, runtun = 0, kunci = false, rekor = 0; try { rekor = +localStorage.getItem('coret.rekor') || 0; } catch { }
-  function soal() { if (!antre.length) antre = SOAL.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]); kini = antre.pop(); kunci = false; const k = Math.random() < .5 ? [kini[0], kini[1]] : [kini[1], kini[0]]; [$('jwb1'), $('jwb2')].forEach((b, i) => { b.textContent = k[i]; b.className = 'jwb'; }); }
+  function soal() { if (!antre.length) antre = SOAL.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]); kini = antre.pop(); kunci = false; const k = Math.random() < .5 ? [kini[0], kini[1]] : [kini[1], kini[0]]; [$('jwb1'), $('jwb2')].forEach((b, i) => { b.textContent = k[i]; b.className = 'jwb' + (k[i].length > 10 ? ' pjg' : ''); }); }
   function jawab(e) {
     if (kunci) return; kunci = true; const b = e.currentTarget, ok = b.textContent === kini[0];
     for (const x of [$('jwb1'), $('jwb2')]) x.classList.add(x.textContent === kini[0] ? 'ok' : 'no'); b.classList.add('pl');
@@ -60,7 +61,7 @@ const Coret = (() => {
   $('jwb1').onclick = $('jwb2').onclick = jawab; $('rekor').textContent = rekor ? `Rekormu ${rekor}` : ''; soal();
 
   /* naskah latihan yang bisa dicoret */
-  const LAT = [['Sampel'], ['di rendam', 'direndam', 'ejaan'], ['selama'], ['72 jam,'], ['dimana', 'di mana', 'ejaan'], ['setiap'], ['coating', 'coating', 'asing'], ['memiliki'], ['ketebalan'], ['berbeda.'], ['Hasilnya'], ['menunjukan', 'menunjukkan', 'ketik'], ['bahwa'], ['resiko', 'risiko', 'baku'], ['korosi'], ['menurun.']]; let sisa;
+  const LAT = [['Tugas'], ['itu'], ['di kerjakan', 'dikerjakan', 'ejaan'], ['entah'], ['dimana,', 'di mana,', 'ejaan'], ['padahal'], ['deadline', 'deadline', 'asing'], ['sudah'], ['dekat.'], ['Catatannya'], ['menunjukan', 'menunjukkan', 'ketik'], ['bahwa'], ['resiko', 'risiko', 'baku'], ['terlambat'], ['sangat'], ['besar.']]; let sisa;
   function latihan() { sisa = LAT.filter(x => x[1]).length; $('latih').innerHTML = LAT.map((x, i) => `<button data-i="${i}">${x[0]}</button>`).join(' '); tulisSisa(); }
   function tulisSisa() { $('sisa').textContent = sisa ? `Masih ada ${sisa} yang salah. Ketuk katanya!` : 'Bersih semua! Jeli juga matamu.'; $('ulang-latih').hidden = !!sisa; }
   $('latih').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.ok) return; const x = LAT[b.dataset.i]; if (!x[1]) { b.classList.remove('goyang'); void b.offsetWidth; b.classList.add('goyang'); $('sisa').textContent = `“${x[0].replace(/[.,]/g, '')}” sudah benar. Cari yang lain!`; bunyi('salah'); return; } b.dataset.ok = 1; b.className = 'k-' + x[2] + ' beres'; b.innerHTML = x[2] === 'asing' ? `<i>${x[1]}</i>` : `<del>${x[0]}</del> <span>${x[1]}</span>`; sisa--; tulisSisa(); if (sisa) { dariElemen(b, 12); bunyi('benar'); } else pesta(); };

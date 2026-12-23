@@ -1,3 +1,4 @@
+/* Coret, © 2026 claulat11-lab. Lisensi MIT. https://github.com/claulat11-lab/coret */
 /* Data kaidah bahasa: bentuk tidak baku, kata depan, padanan, dan lain-lain.
    Acuan: EYD Edisi V dan KBBI. Format ringkas "salah:benar". */
 const ATURAN = (() => {

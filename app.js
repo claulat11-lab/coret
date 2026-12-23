@@ -1,3 +1,4 @@
+/* Coret, © 2026 claulat11-lab. Lisensi MIT. https://github.com/claulat11-lab/coret */
 {
   const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const JENIS = { ketik: 'Salah ketik', ejaan: 'Ejaan', baku: 'Tidak baku', asing: 'Istilah asing', baca: 'Tanda baca', rumus: 'Rumus' };
@@ -47,7 +48,7 @@
       if ($('pakai-ai').checked) bacaUlang(); else statusAI('mati');
     } catch (e) { console.error(e); layar('awal'); Coret.suasana('kaget', 2000); Coret.ucap('Waduh, yang ini belum bisa kubaca.'); galat(e?.message || 'Berkas tidak bisa diperiksa.'); }
   }
-  const bagus = s => s.replace(/\(\(([\d.,]+)\)\/\(([^()]+)\)\)/g, (m, a, b) => /[*+-]/.test(b) ? `${a}/(${b})` : `${a}/${b}`).replace(/\*/g, ' × ').replace(/\s+/g, ' ').trim();
+  const bagus = s => s.replace(/\(\(([^()]+)\)\/\(([^()]+)\)\)/g, (m, a, b) => (/[-+*]/.test(a) ? `(${a})` : a) + '/' + (/[-+*]/.test(b) ? `(${b})` : b)).replace(/\*/g, ' × ').replace(/\+/g, ' + ').replace(/\s+/g, ' ').trim();
   const pilihAwal = f => S.mode === 'langsung' && f.yakin && (pdf() || !f.takDikenal);
   function masuk(f) { if (abaikan.has(f.dari.toLowerCase())) return; f.id = 't' + ++S.no; f.pilih = pilihAwal(f); S.temuan.push(f); }
   function terapkanMode(m) { S.mode = m; simpanan.taruh('mode', m); for (const f of S.temuan) f.pilih = pilihAwal(f); $('mode-' + (m === 'langsung' ? 'langsung' : 'pilih')).checked = true; }
@@ -284,7 +285,7 @@ ${buka && n > 1 && !pop ? `<div class="oc">${g.map(x => `<label><input type="che
   for (const t of ['dragenter', 'dragover']) $('jatuh').addEventListener(t, e => { e.preventDefault(); $('jatuh').classList.add('atas'); Coret.suasana('lapar', 0); });
   for (const t of ['dragleave', 'drop']) $('jatuh').addEventListener(t, e => { e.preventDefault(); $('jatuh').classList.remove('atas'); Coret.suasana('', 0); if (t === 'drop') terima(e.dataTransfer.files[0]); });
   addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => e.preventDefault());
-  $('tombol-contoh').onclick = () => mulai(async () => Berkas.buka(await buatContoh(), JSZip), 'Contoh laporan korosi.docx');
+  $('tombol-contoh').onclick = () => mulai(async () => Berkas.buka(await buatContoh(), JSZip), 'Contoh laporan.docx');
   $('tombol-tempel').onclick = () => { $('tempel').hidden = !$('tempel').hidden; if (!$('tempel').hidden) $('teks-tempel').focus(); };
   $('periksa-tempel').onclick = () => { const t = $('teks-tempel').value; if (!t.trim()) return galat('Tempel teksnya dulu di kotak di atas.'); mulai(async () => Berkas.dariTeks(t, 'Teks tempelan.txt'), 'Teks tempelan'); };
   for (const m of ['langsung', 'pilih']) $('mode-' + m).onchange = () => { S.mode = m; simpanan.taruh('mode', m); };
