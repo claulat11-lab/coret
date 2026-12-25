@@ -98,7 +98,6 @@ function a8(t, T, g) {
   const u = t - tb; sinar(960, 560, t * .7, P.map, P.map2, 16); konfeti(u - .15, 300, 900, 46, 1.25); konfeti(u - .15, 1620, 900, 46, 1.25, 77); konfeti(u - 1.5, 960, 700, 50, 1.2, 33);
   const lo = u < .55 ? 1 - ke(m(u, 0, .55)) : 0; 'Coret'.split('').forEach((h, i) => { const q = el(m(u, .1 + i * .08, 1 + i * .08)); G(850 + (i - 2) * 172, 380 + (1 - q) * -500 + sn(t * 3 + i) * 9, 1, sn(t * 2.4 + i * 1.3) * .05, () => tl(h, 0, 0, 330, P.merah, { b: 900, g: '#fff', gl: 44 })); });
   const a = pp(m(u, 1, 1.4)); if (a > 0) G(850, 650, a, 0, () => { const s = 'Pemeriksa ejaan bahasa Indonesia'; rr(-lb(s, 52) / 2 - 46, -52, lb(s, 52) + 92, 104, 52, P.ink); tl(s, 0, 4, 52, P.kuning); }); const b2 = pp(m(u, 1.4, 1.8)); [['Word', P.biru], ['PDF', P.merah2], ['PowerPoint', '#d95d10'], ['Teks', '#7a33bd']].forEach(([s, w], i) => G([470, 690, 980, 1260][i], 800, pp(m(u, 1.5 + i * .1, 1.85 + i * .1)), (i % 2 ? .04 : -.04), () => { const l = lb(s, 50) + 70; rr(-l / 2, -46, l, 92, 46, w); tl(s, 0, 3, 50, '#fff'); }));
-  const kr = pp(m(u, 3.45, 3.85)); if (kr > 0) G(850, 950, kr, 0, () => { const z = 'github.com/claulat11-lab/coret'; rr(-lb(z, 46, { f: UI, b: 700 }) / 2 - 40, -44, lb(z, 46, { f: UI, b: 700 }) + 80, 88, 44, '#fff'); tl(z, 0, 2, 46, P.ink, { f: UI, b: 700 }); });
   bayang(1650, 990, 200); const lp = Math.abs(sn(u * 5)) * 60 * (u < 3.4 ? 1 : .25); coret(1650, 990 - lp - lo * 900, 2.35, hal({ wajah: 'girang', L: -55 + sn(t * 9) * 12, R: -55 - sn(t * 9) * 12, sq: lp < 12 ? .05 : 0, r: sn(u * 2.5) * .06 }, t));
 }
 

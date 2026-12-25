@@ -66,7 +66,7 @@ Mesin ini memakai kamus dan kaidah, jadi tidak menangkap salah ketik yang kebetu
 
 ## Pembuat dan lisensi
 
-Dibuat oleh [claulat11-lab](https://github.com/claulat11-lab) bersama Claude. Kodenya berlisensi [MIT](LICENSE): boleh dipakai dan diubah, asalkan keterangan hak ciptanya tetap disertakan.
+© 2026 CLTH, [github.com/claulat11-lab](https://github.com/claulat11-lab). Kodenya berlisensi [MIT](LICENSE): boleh dipakai dan diubah, asalkan keterangan hak ciptanya tetap disertakan.
 
 ## Sumber data dan komponen
 
